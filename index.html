@@ -8,26 +8,35 @@
     <meta content="SS sheet, SS pipe, SS coils, MS sheet, MS pipe, stainless steel supplier Ahmedabad, metal stockist Gujarat, SS fittings flanges" name="keywords">
     <meta content="S M Metal, Ahmedabad — leading stockist & supplier of Stainless Steel and MS products. SS Sheets, Pipes, Coils, Bars, Fittings, Flanges & more. 15+ years of trusted service." name="description">
 
+    <!-- Preload LCP hero image -->
+    <link rel="preload" as="image" href="img/carousel-1.webp" fetchpriority="high">
+
     <!-- Favicon -->
-    <link href="img/logo.jpeg" rel="icon">
+    <link href="img/logo.jpeg" rel="icon" type="image/jpeg">
 
     <!-- Google Web Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Rubik:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Rubik:wght@500;600;700&display=swap"></noscript>
 
-    <!-- Icon Font Stylesheet -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Icon Font Stylesheet (deferred to reduce render-blocking) -->
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"></noscript>
+    <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"></noscript>
 
     <!-- Libraries Stylesheet -->
-    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link rel="preload" as="style" href="lib/animate/animate.min.css?v=20260330" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="lib/animate/animate.min.css?v=20260330"></noscript>
 
     <!-- Customized Bootstrap Stylesheet -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css?v=20260330" rel="stylesheet">
 
     <!-- Template Stylesheet -->
-    <link href="css/style.css" rel="stylesheet">
+    <link href="css/style.css?v=20260330" rel="stylesheet">
 
     <!-- S M Metal custom bits -->
     <style>
@@ -45,9 +54,9 @@
         #products .service-item .service-title h3 { font-size: 20px; color: var(--dark); }
         @media (max-width: 575px) { #products .service-item > img { height: 200px; } }
         /* Card reveal toggled by JS via .show class (touch: auto on scroll into view) */
-        .service-item.show .service-title { top: -100%; }
-        .service-item.show .service-text { top: 0; }
-        .service-item.show .service-text::before { top: -55px; }
+        .service-item.show .service-title { transform: translateY(-100%); }
+        .service-item.show .service-text { transform: translateY(0); }
+        .service-item.show .service-text::before { transform: skewY(-12deg) translateY(0); }
         .industry-item { position: relative; overflow: hidden; }
         .industry-item img { width: 100%; height: 260px; object-fit: cover; transition: .5s; }
         .industry-item:hover img { transform: scale(1.12); }
@@ -82,9 +91,9 @@
             <div class="col-lg-6 ps-5 text-start">
                 <div class="h-100 d-inline-flex align-items-center text-white">
                     <span>Follow Us:</span>
-                    <a class="btn btn-link text-light" href="https://www.instagram.com/s_m_metal_?utm_source=ig_web_button_share_sheet&amp;igsh=ZDNlZDc0MzIxNw==" target="_blank"><i class="fab fa-instagram"></i></a>
-                    <a class="btn btn-link text-light" href="https://wa.me/917435990213" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                    <a class="btn btn-link text-light" href="mailto:smmetal4576@gmail.com"><i class="fa fa-envelope"></i></a>
+                    <a class="btn btn-link text-light" href="https://www.instagram.com/s_m_metal_?utm_source=ig_web_button_share_sheet&amp;igsh=ZDNlZDc0MzIxNw==" target="_blank" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    <a class="btn btn-link text-light" href="https://wa.me/917435990213?text=Hi%20S%20M%20Metal%2C%20I%20need%20a%20quote%20for..." target="_blank" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                    <a class="btn btn-link text-light" href="mailto:sales@smmetal.org" aria-label="Email sales@smmetal.org" title="Email"><i class="fa fa-envelope" aria-hidden="true"></i></a>
                 </div>
             </div>
             <div class="col-lg-6 text-end">
@@ -102,13 +111,13 @@
     <!-- Navbar Start -->
     <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top py-0 pe-5">
         <a href="index.html" class="navbar-brand me-0 d-flex align-items-center">
-            <img src="img/logo.jpeg" class="brand-logo" alt="S M Metal logo">
+            <img loading="lazy" src="img/logo.webp" class="brand-logo" alt="S M Metal logo" width="224" height="197">
             <span class="ms-2 d-none d-sm-block">
                 <span class="brand-name d-block">S M METAL</span>
                 <span class="brand-sub d-block">Stainless Steel &amp; MS</span>
             </span>
         </a>
-        <button type="button" class="navbar-toggler me-0" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+        <button type="button" class="navbar-toggler me-0" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation" aria-controls="navbarCollapse" aria-expanded="false">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -134,12 +143,13 @@
     <!-- Navbar End -->
 
 
+    <main id="main-content">
     <!-- Carousel Start -->
     <div class="container-fluid px-0 mb-5">
         <div id="header-carousel" class="carousel slide" data-bs-ride="carousel">
             <div class="carousel-inner">
                 <div class="carousel-item active">
-                    <img class="w-100" src="img/carousel-1.jpg" alt="S M Metal steel plant">
+                    <img class="w-100" src="img/carousel-1.webp" alt="S M Metal steel plant" fetchpriority="high" decoding="async" width="1400" height="787">
                     <div class="carousel-caption">
                         <div class="container">
                             <div class="row justify-content-center">
@@ -153,13 +163,13 @@
                     </div>
                 </div>
                 <div class="carousel-item">
-                    <img class="w-100" src="img/carousel-2.jpg" alt="S M Metal stockyard">
+                    <img class="w-100" src="img/carousel-2.webp" alt="S M Metal stockyard" decoding="async" width="1400" height="787">
                     <div class="carousel-caption">
                         <div class="container">
                             <div class="row justify-content-center">
                                 <div class="col-lg-10 text-start">
                                     <p class="fs-5 fw-medium text-primary text-uppercase animated slideInRight">Stockist & Supplier</p>
-                                    <h1 class="display-1 text-white mb-5 animated slideInRight">SS & MS Sheets, Pipes, Coils, Bars & Fittings</h1>
+                                    <h2 class="display-1 text-white mb-5 animated slideInRight">SS &amp; MS Sheets, Pipes, Coils, Bars &amp; Fittings</h2>
                                     <a href="https://wa.me/917435990213" target="_blank" class="btn btn-primary py-3 px-5 animated slideInRight">Enquire Now</a>
                                 </div>
                             </div>
@@ -189,22 +199,21 @@
                 <div class="col-lg-6">
                     <div class="row gx-3 h-100">
                         <div class="col-6 align-self-start wow fadeInUp" data-wow-delay="0.1s">
-                            <img class="img-fluid" src="img/about-1.jpg" alt="S M Metal shop">
+                            <img loading="lazy" class="img-fluid" src="img/about-1.webp" alt="S M Metal shop" width="400" height="600">
                         </div>
                         <div class="col-6 align-self-end wow fadeInDown" data-wow-delay="0.1s">
-                            <img class="img-fluid" src="img/about-2.jpg" alt="S M Metal stock">
+                            <img loading="lazy" class="img-fluid" src="img/about-2.webp" alt="S M Metal stock" width="400" height="600">
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
                     <p class="fw-medium text-uppercase text-primary mb-2">About Us</p>
-                    <h1 class="display-5 mb-4">A Trusted Name In Steel Since 15+ Years</h1>
+                    <h2 class="display-5 mb-4">A Trusted Name In Steel Since 15+ Years</h2>
                     <p class="mb-4">S M Metal is a leading stockist and supplier of Stainless Steel and Mild Steel products, based in Rakhial, Ahmedabad. We supply directly — no middlemen — ensuring better prices, guaranteed quality and fast delivery across India.</p>
                     <div class="d-flex align-items-center mb-4">
-                        <div class="flex-shrink-0 bg-primary p-4">
-                            <h1 class="display-2">15</h1>
-                            <h5 class="text-white">Years of</h5>
-                            <h5 class="text-white">Experience</h5>
+                        <div class="flex-shrink-0 bg-primary p-4 text-center">
+                            <p class="display-2 text-white mb-0 fw-bold" style="line-height:1;">15</p>
+                            <p class="text-white mb-0 fw-semi-bold">Years of<br>Experience</p>
                         </div>
                         <div class="ms-4">
                             <p><i class="fa fa-check text-primary me-2"></i>Stockist & Supplier</p>
@@ -222,7 +231,7 @@
                                 </div>
                                 <div class="ms-3">
                                     <p class="mb-2">Email us</p>
-                                    <h5 class="mb-0">smmetal4576@gmail.com</h5>
+                                    <h5 class="mb-0"><a href="mailto:sales@smmetal.org" class="text-dark text-decoration-none">sales@smmetal.org</a></h5>
                                 </div>
                             </div>
                         </div>
@@ -251,28 +260,28 @@
             <div class="col-md-6 col-xl-3 wow fadeIn" data-wow-delay="0.1s">
                 <div class="text-center border p-5">
                     <i class="fa fa-certificate fa-3x text-white mb-3"></i>
-                    <h1 class="display-2 text-primary mb-0"><span class="counter" data-target="15">0</span>+</h1>
+                    <p class="display-2 text-primary mb-0 fw-bold"><span class="counter" data-target="15">0</span>+</p>
                     <span class="fs-5 fw-semi-bold text-white">Years Experience</span>
                 </div>
             </div>
             <div class="col-md-6 col-xl-3 wow fadeIn" data-wow-delay="0.3s">
                 <div class="text-center border p-5">
                     <i class="fa fa-users fa-3x text-white mb-3"></i>
-                    <h1 class="display-2 text-primary mb-0"><span class="counter" data-target="1300">0</span>+</h1>
+                    <p class="display-2 text-primary mb-0 fw-bold"><span class="counter" data-target="1300">0</span>+</p>
                     <span class="fs-5 fw-semi-bold text-white">Happy Clients</span>
                 </div>
             </div>
             <div class="col-md-6 col-xl-3 wow fadeIn" data-wow-delay="0.5s">
                 <div class="text-center border p-5">
                     <i class="fa fa-cubes fa-3x text-white mb-3"></i>
-                    <h1 class="display-2 text-primary mb-0"><span class="counter" data-target="45">0</span>+</h1>
-                    <span class="fs-5 fw-semi-bold text-white">Product Types</span>
+                    <p class="display-2 text-primary mb-0 fw-bold"><span class="counter" data-target="30">0</span>+</p>
+                    <span class="fs-5 fw-semi-bold text-white">Product Varieties</span>
                 </div>
             </div>
             <div class="col-md-6 col-xl-3 wow fadeIn" data-wow-delay="0.7s">
                 <div class="text-center border p-5">
                     <i class="fa fa-check-double fa-3x text-white mb-3"></i>
-                    <h1 class="display-2 text-primary mb-0"><span class="counter" data-target="100">0</span>%</h1>
+                    <p class="display-2 text-primary mb-0 fw-bold"><span class="counter" data-target="100">0</span>%</p>
                     <span class="fs-5 fw-semi-bold text-white">Quality Assured</span>
                 </div>
             </div>
@@ -286,15 +295,15 @@
         <div class="container">
             <div class="text-center mx-auto pb-4 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
                 <p class="fw-medium text-uppercase text-primary mb-2">Our Products</p>
-                <h1 class="display-5 mb-4">Browse Our Product Range By Category</h1>
+                <h2 class="display-5 mb-4">Browse Our Product Range By Category</h2>
                 <p>Pick a category to see the full range — everything sourced, stocked and supplied directly from Rakhial, Ahmedabad.</p>
             </div>
             <div class="row gx-4">
                 <div class="col-6 col-lg-4 wow fadeInUp" data-wow-delay="0.1s">
                     <div class="service-item">
-                        <img class="img-fluid" src="img/prod-ss-sheet.jpg" alt="Stainless Steel">
+                        <img loading="lazy" class="img-fluid" src="img/prod-ss-sheet.webp" alt="Stainless Steel" width="800" height="598">
                         <div class="service-img">
-                            <img class="img-fluid" src="img/prod-ss-sheet.jpg" alt="Stainless Steel">
+                            <img loading="lazy" class="img-fluid" src="img/prod-ss-sheet.webp" alt="Stainless Steel" width="800" height="598">
                         </div>
                         <div class="service-detail">
                             <div class="service-title">
@@ -303,7 +312,8 @@
                                 <hr class="w-25">
                             </div>
                             <div class="service-text">
-                                <p class="text-white mb-0">SS sheets, pipes, coils, bars, hex, patta, angles &amp; fasteners.</p>
+                                <p class="text-white mb-1">SS sheets, pipes, coils, bars, hex, patta, angles &amp; fasteners.</p>
+                                <span class="spec-badge">ASTM A240 / A312 &bull; 202, 304, 316L</span>
                             </div>
                         </div>
                         <a class="btn btn-light" href="ss-products.html" >View Products</a>
@@ -311,9 +321,9 @@
                 </div>
                 <div class="col-6 col-lg-4 wow fadeInUp" data-wow-delay="0.3s">
                     <div class="service-item">
-                        <img class="img-fluid" src="img/prod-ms-sheet.jpg" alt="Mild Steel">
+                        <img loading="lazy" class="img-fluid" src="img/prod-ms-sheet.webp" alt="Mild Steel" width="800" height="800">
                         <div class="service-img">
-                            <img class="img-fluid" src="img/prod-ms-sheet.jpg" alt="Mild Steel">
+                            <img loading="lazy" class="img-fluid" src="img/prod-ms-sheet.webp" alt="Mild Steel" width="800" height="800">
                         </div>
                         <div class="service-detail">
                             <div class="service-title">
@@ -322,7 +332,8 @@
                                 <hr class="w-25">
                             </div>
                             <div class="service-text">
-                                <p class="text-white mb-0">MS sheets, pipes, plates, beams, channels, angles &amp; gratings.</p>
+                                <p class="text-white mb-1">MS sheets, pipes, plates, beams, channels, angles &amp; gratings.</p>
+                                <span class="spec-badge">IS 2062 / ASTM A36 &bull; E250, E350</span>
                             </div>
                         </div>
                         <a class="btn btn-light" href="ms-products.html" >View Products</a>
@@ -330,9 +341,9 @@
                 </div>
                 <div class="col-6 col-lg-4 wow fadeInUp" data-wow-delay="0.5s">
                     <div class="service-item">
-                        <img class="img-fluid" src="img/prod-ss-fittings.jpg" alt="Fittings &amp; Flanges">
+                        <img loading="lazy" class="img-fluid" src="img/prod-ss-fittings.webp" alt="Fittings &amp; Flanges" width="800" height="598">
                         <div class="service-img">
-                            <img class="img-fluid" src="img/prod-ss-fittings.jpg" alt="Fittings &amp; Flanges">
+                            <img loading="lazy" class="img-fluid" src="img/prod-ss-fittings.webp" alt="Fittings &amp; Flanges" width="800" height="598">
                         </div>
                         <div class="service-detail">
                             <div class="service-title">
@@ -341,7 +352,8 @@
                                 <hr class="w-25">
                             </div>
                             <div class="service-text">
-                                <p class="text-white mb-0">Elbows, tees, reducers, caps &amp; flanges — all types.</p>
+                                <p class="text-white mb-1">Elbows, tees, reducers, caps &amp; flanges — all types.</p>
+                                <span class="spec-badge">ASTM A182 / A403 &bull; 150#-600#</span>
                             </div>
                         </div>
                         <a class="btn btn-light" href="fittings-flanges.html" >View Products</a>
@@ -349,9 +361,9 @@
                 </div>
                 <div class="col-6 col-lg-4 wow fadeInUp" data-wow-delay="0.1s">
                     <div class="service-item">
-                        <img class="img-fluid" src="img/prod-valves.jpg" alt="Industrial Valves">
+                        <img loading="lazy" class="img-fluid" src="img/prod-valves.webp" alt="Industrial Valves" width="800" height="598">
                         <div class="service-img">
-                            <img class="img-fluid" src="img/prod-valves.jpg" alt="Industrial Valves">
+                            <img loading="lazy" class="img-fluid" src="img/prod-valves.webp" alt="Industrial Valves" width="800" height="598">
                         </div>
                         <div class="service-detail">
                             <div class="service-title">
@@ -360,7 +372,8 @@
                                 <hr class="w-25">
                             </div>
                             <div class="service-text">
-                                <p class="text-white mb-0">Ball, gate, globe, check &amp; butterfly valves.</p>
+                                <p class="text-white mb-1">Ball, gate, globe, check &amp; butterfly valves.</p>
+                                <span class="spec-badge">API / BS / DIN &bull; SS &amp; MS</span>
                             </div>
                         </div>
                         <a class="btn btn-light" href="valves.html" >View Products</a>
@@ -368,9 +381,9 @@
                 </div>
                 <div class="col-6 col-lg-4 wow fadeInUp" data-wow-delay="0.3s">
                     <div class="service-item">
-                        <img class="img-fluid" src="img/prod-copper.jpg" alt="Non-Ferrous Metals">
+                        <img loading="lazy" class="img-fluid" src="img/prod-copper.webp" alt="Non-Ferrous Metals" width="800" height="598">
                         <div class="service-img">
-                            <img class="img-fluid" src="img/prod-copper.jpg" alt="Non-Ferrous Metals">
+                            <img loading="lazy" class="img-fluid" src="img/prod-copper.webp" alt="Non-Ferrous Metals" width="800" height="598">
                         </div>
                         <div class="service-detail">
                             <div class="service-title">
@@ -379,7 +392,8 @@
                                 <hr class="w-25">
                             </div>
                             <div class="service-text">
-                                <p class="text-white mb-0">Aluminium, brass &amp; copper — sheets, pipes, rods &amp; coils.</p>
+                                <p class="text-white mb-1">Aluminium, brass &amp; copper — sheets, pipes, rods &amp; coils.</p>
+                                <span class="spec-badge">IS / ASTM &bull; Sheets, Pipes, Rods</span>
                             </div>
                         </div>
                         <a class="btn btn-light" href="non-ferrous.html" >View Products</a>
@@ -387,9 +401,9 @@
                 </div>
                 <div class="col-6 col-lg-4 wow fadeInUp" data-wow-delay="0.5s">
                     <div class="service-item">
-                        <img class="img-fluid" src="img/warehouse.jpg" alt="Custom &amp; Bulk">
+                        <img loading="lazy" class="img-fluid" src="img/warehouse.webp" alt="Custom &amp; Bulk" width="900" height="502">
                         <div class="service-img">
-                            <img class="img-fluid" src="img/warehouse.jpg" alt="Custom &amp; Bulk">
+                            <img loading="lazy" class="img-fluid" src="img/warehouse.webp" alt="Custom &amp; Bulk" width="900" height="502">
                         </div>
                         <div class="service-detail">
                             <div class="service-title">
@@ -398,7 +412,8 @@
                                 <hr class="w-25">
                             </div>
                             <div class="service-text">
-                                <p class="text-white mb-0">Any grade, any size — we cut &amp; supply to your exact spec.</p>
+                                <p class="text-white mb-1">Any grade, any size — we cut &amp; supply to your exact spec.</p>
+                                <span class="spec-badge">Cut-to-size &bull; Any Grade, Any Qty</span>
                             </div>
                         </div>
                         <a class="btn btn-light" href="https://wa.me/917435990213?text=Hi%20S%20M%20Metal,%20I%20need%20a%20custom%20quote" target="_blank">WhatsApp Us</a>
@@ -415,7 +430,7 @@
         <div class="container">
             <div class="row g-5 align-items-center">
                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <img class="img-fluid w-100" src="img/feature.jpg" alt="Why choose S M Metal">
+                    <img loading="lazy" class="img-fluid w-100" src="img/feature.webp" alt="Why choose S M Metal" width="600" height="700">
                 </div>
                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
                     <p class="fw-medium text-uppercase text-primary mb-2">Why Choose Us!</p>
@@ -483,25 +498,25 @@
         <div class="row g-0 position-relative bg-dark overflow-hidden">
             <div class="col-6 col-md-3">
                 <div class="industry-item">
-                    <img src="img/ind-chemical.webp" alt="Chemical Industry">
+                    <img loading="lazy" src="img/ind-chemical.webp" alt="Chemical Industry" width="312" height="270">
                     <div class="industry-overlay"><h5>Chemical & Process</h5></div>
                 </div>
             </div>
             <div class="col-6 col-md-3">
                 <div class="industry-item">
-                    <img src="img/ind-construction.webp" alt="Construction Industry">
+                    <img loading="lazy" src="img/ind-construction.webp" alt="Construction Industry" width="384" height="270">
                     <div class="industry-overlay"><h5>Construction</h5></div>
                 </div>
             </div>
             <div class="col-6 col-md-3">
                 <div class="industry-item">
-                    <img src="img/ind-engineering.webp" alt="Engineering Industry">
+                    <img loading="lazy" src="img/ind-engineering.webp" alt="Engineering Industry" width="465" height="266">
                     <div class="industry-overlay"><h5>Engineering</h5></div>
                 </div>
             </div>
             <div class="col-6 col-md-3">
                 <div class="industry-item">
-                    <img src="img/ind-pharma.webp" alt="Pharmaceutical Industry">
+                    <img loading="lazy" src="img/ind-pharma.webp" alt="Pharmaceutical Industry" width="367" height="270">
                     <div class="industry-overlay"><h5>Pharma & Dairy</h5></div>
                 </div>
             </div>
@@ -516,7 +531,7 @@
             <div class="row g-5">
                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
                     <p class="fw-medium text-uppercase text-primary mb-2">Contact Us</p>
-                    <h1 class="display-5 mb-4">Get In Touch For A Quote Or Enquiry</h1>
+                    <h2 class="display-5 mb-4">Get In Touch For A Quote Or Enquiry</h2>
                     <p class="mb-4">Tell us your requirement — grade, size and quantity — and we'll get back with our best price. Bulk & retail orders both welcome.</p>
                     <div class="row g-4">
                         <div class="col-12">
@@ -548,7 +563,7 @@
                                 </div>
                                 <div class="ms-3">
                                     <h6>Mail Us</h6>
-                                    <span>smmetal4576@gmail.com</span>
+                                    <span><a href="mailto:sales@smmetal.org" class="text-dark text-decoration-none">sales@smmetal.org</a></span>
                                 </div>
                             </div>
                         </div>
@@ -565,8 +580,8 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-floating">
-                                    <input type="text" class="form-control" id="phone" placeholder="Your Phone">
-                                    <label for="phone">Your Phone</label>
+                                    <input type="tel" class="form-control" id="phone" placeholder="Your Phone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" title="Enter a valid 10-digit Indian mobile number">
+                                    <label for="phone">Your Phone (10-digit)</label>
                                 </div>
                             </div>
                             <div class="col-12">
@@ -583,6 +598,7 @@
                             </div>
                             <div class="col-12">
                                 <button class="btn btn-primary py-3 px-5" type="submit"><i class="fa fa-paper-plane me-2"></i>Send Enquiry</button>
+                                <div id="formFeedback" class="small mt-2 text-danger d-none" aria-live="polite"></div>
                             </div>
                         </div>
                     </form>
@@ -595,12 +611,19 @@
 
     <!-- Map Start -->
     <div class="container-fluid px-0">
-        <iframe class="w-100" style="height: 400px; border:0;" loading="lazy" allowfullscreen
-            src="https://maps.google.com/maps?cid=17910042959453552199&output=embed"></iframe>
+        <div id="map-placeholder" class="d-flex align-items-center justify-content-center bg-light" style="height: 400px; border:0; cursor:pointer;" role="button" tabindex="0" aria-label="Load Google Map showing S M Metal location" onclick="loadSMMap()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();loadSMMap();}">
+            <div class="text-center">
+                <i class="fa fa-map-marker-alt fa-3x text-primary mb-3"></i>
+                <p class="mb-2 fw-semi-bold">View S M Metal on Google Maps</p>
+                <span class="btn btn-primary btn-sm">Load Map</span>
+            </div>
+        </div>
+        <iframe id="sm-map" class="w-100 d-none" style="height: 400px; border:0;" loading="lazy" allowfullscreen title="S M Metal location on Google Maps" referrerpolicy="no-referrer-when-downgrade" data-src="https://maps.google.com/maps?cid=17910042959453552199&output=embed"></iframe>
     </div>
     <!-- Map End -->
 
 
+    </main>
     <!-- Footer Start -->
     <div class="container-fluid bg-dark footer mt-5 py-5 wow fadeIn" data-wow-delay="0.1s">
         <div class="container py-5">
@@ -609,11 +632,11 @@
                     <h5 class="text-white mb-4">Our Office</h5>
                     <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>Block-A, Suvan Business Park, 243/2, Keval Kanta Rd, nr. Soma Textile Mill, Industrial Area, Rakhial, Ahmedabad, Gujarat — 380023</p>
                     <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+91 74359 90213</p>
-                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>smmetal4576@gmail.com</p>
+                    <p class="mb-2"><i class="fa fa-envelope me-3"></i><a href="mailto:sales@smmetal.org" class="text-light text-decoration-none">sales@smmetal.org</a></p>
                     <div class="d-flex pt-3">
-                        <a class="btn btn-square btn-primary rounded-circle me-2" href="https://wa.me/917435990213" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                        <a class="btn btn-square btn-primary rounded-circle me-2" href="https://www.instagram.com/s_m_metal_?utm_source=ig_web_button_share_sheet&amp;igsh=ZDNlZDc0MzIxNw==" target="_blank"><i class="fab fa-instagram"></i></a>
-                        <a class="btn btn-square btn-primary rounded-circle me-2" href="mailto:smmetal4576@gmail.com"><i class="fa fa-envelope"></i></a>
+                        <a class="btn btn-square btn-primary rounded-circle me-2" href="https://wa.me/917435990213?text=Hi%20S%20M%20Metal%2C%20I%20need%20a%20quote%20for..." target="_blank" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                        <a class="btn btn-square btn-primary rounded-circle me-2" href="https://www.instagram.com/s_m_metal_?utm_source=ig_web_button_share_sheet&amp;igsh=ZDNlZDc0MzIxNw==" target="_blank" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a class="btn btn-square btn-primary rounded-circle me-2" href="mailto:sales@smmetal.org" aria-label="Email sales@smmetal.org" title="Email"><i class="fa fa-envelope" aria-hidden="true"></i></a>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6">
@@ -660,22 +683,25 @@
         </div>
     </div>
 
+    <!-- Sticky Mobile CTA Bar -->
+    <div class="mobile-cta-bar d-lg-none" aria-label="Quick contact actions">
+        <a href="tel:+917435990213" class="mobile-cta-btn mobile-cta-call"><i class="fa fa-phone-alt me-2"></i>Call Now</a>
+        <a href="https://wa.me/917435990213?text=Hi%20S%20M%20Metal%2C%20I%20need%20a%20quote%20for..." target="_blank" class="mobile-cta-btn mobile-cta-whatsapp"><i class="fab fa-whatsapp me-2"></i>WhatsApp Quote</a>
+    </div>
+
     <!-- WhatsApp Float -->
-    <a href="https://wa.me/917435990213" target="_blank" class="whatsapp-float" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://wa.me/917435990213?text=Hi%20S%20M%20Metal%2C%20I%20need%20a%20quote%20for..." target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
 
     <!-- Back to Top -->
-    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top"><i class="bi bi-arrow-up"></i></a>
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top" aria-label="Back to top" title="Back to top"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
 
 
-    <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/wow/wow.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
+    <!-- JavaScript Libraries (defer for performance) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script defer src="lib/wow/wow.min.js?v=20260330"></script>
 
     <!-- Template Javascript -->
-    <script src="js/main.js"></script>
+    <script defer src="js/main.js?v=20260330"></script>
 
     <!-- Contact form → WhatsApp -->
     <script>
@@ -684,14 +710,28 @@
             var form = e.target;
             var btn = form.querySelector('button[type="submit"]');
             var orig = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Sending…';
-            var get = function (id) { var el = form.querySelector('#' + id); return el ? el.value : ''; };
+            var feedback = form.querySelector('#formFeedback');
+            var showErr = function (msg) { if (feedback) { feedback.textContent = msg; feedback.classList.remove('d-none'); } };
+            var clearErr = function () { if (feedback) { feedback.textContent = ''; feedback.classList.add('d-none'); } };
+            clearErr();
+            var get = function (id) { var el = form.querySelector('#' + id); return el ? el.value.trim() : ''; };
             var name = get('name'), phone = get('phone'), subject = get('subject'), message = get('message');
+            var phoneClean = phone.replace(/[\s\-]/g, '');
+            if (!/^[6-9]\d{9}$/.test(phoneClean)) {
+                showErr('Please enter a valid 10-digit Indian mobile number (starts with 6-9).');
+                var phoneEl = form.querySelector('#phone');
+                if (phoneEl) { phoneEl.focus(); phoneEl.classList.add('is-invalid'); }
+                return false;
+            }
+            var phoneElOk = form.querySelector('#phone');
+            if (phoneElOk) { phoneElOk.classList.remove('is-invalid'); }
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Sending...';
             var fd = new FormData();
             fd.append('_subject', 'New Website Enquiry — S M Metal');
             fd.append('_template', 'table');
             fd.append('_captcha', 'false');
+            fd.append('_cc', 'sales@smmetal.org');
             fd.append('Name', name);
             fd.append('Phone', phone);
             fd.append('Product', subject);
@@ -762,6 +802,23 @@
             }, { threshold: [0, 0.55, 1], rootMargin: '-12% 0px -12% 0px' });
             document.querySelectorAll('.service-item').forEach(function (el) { rObs.observe(el); });
         }
+        function loadSMMap() {
+            var iframe = document.getElementById('sm-map');
+            var ph = document.getElementById('map-placeholder');
+            if (!iframe || iframe.dataset.loaded) return;
+            iframe.src = iframe.dataset.src;
+            iframe.dataset.loaded = '1';
+            iframe.classList.remove('d-none');
+            if (ph) ph.classList.add('d-none');
+        }
+        (function () {
+            var ph = document.getElementById('map-placeholder');
+            if (!ph || !('IntersectionObserver' in window)) return;
+            var mo = new IntersectionObserver(function (entries) {
+                if (entries.some(function (e) { return e.isIntersecting; })) { loadSMMap(); mo.disconnect(); }
+            }, { rootMargin: '200px' });
+            mo.observe(ph);
+        })();
     </script>
 </body>
 

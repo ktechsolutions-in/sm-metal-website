@@ -1,44 +1,55 @@
-(function ($) {
+(function () {
     "use strict";
 
     // Spinner
     var spinner = function () {
-        setTimeout(function () {
-            if ($('#spinner').length > 0) {
-                $('#spinner').removeClass('show');
-            }
-        }, 1);
+        var el = document.getElementById('spinner');
+        if (el) el.classList.remove('show');
     };
-    spinner();
-    
-    
-    // Initiate the wowjs
-    new WOW().init();
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', spinner);
+    } else {
+        spinner();
+    }
 
+    // Initiate WOW.js if available
+    if (typeof WOW !== 'undefined') {
+        try { new WOW().init(); } catch (e) { /* no-op */ }
+    }
 
     // Sticky Navbar
-    $(window).scroll(function () {
-        if ($(this).scrollTop() > 300) {
-            $('.sticky-top').addClass('shadow-sm').css('top', '0px');
+    var stickyNav = function () {
+        var st = document.querySelector('.sticky-top');
+        if (!st) return;
+        if (window.scrollY > 300) {
+            st.classList.add('shadow-sm');
+            st.style.top = '0px';
         } else {
-            $('.sticky-top').removeClass('shadow-sm').css('top', '-100px');
+            st.classList.remove('shadow-sm');
+            st.style.top = '-100px';
         }
-    });
-    
-    
+    };
+    window.addEventListener('scroll', stickyNav, { passive: true });
+    stickyNav();
+
     // Back to top button
-    $(window).scroll(function () {
-        if ($(this).scrollTop() > 300) {
-            $('.back-to-top').fadeIn('slow');
+    var backToTop = document.querySelector('.back-to-top');
+    var toggleBackToTop = function () {
+        if (!backToTop) return;
+        if (window.scrollY > 300) {
+            backToTop.style.display = 'inline-flex';
+            backToTop.style.opacity = '1';
         } else {
-            $('.back-to-top').fadeOut('slow');
+            backToTop.style.opacity = '0';
+            backToTop.style.display = 'none';
         }
-    });
-    $('.back-to-top').click(function () {
-        $('html, body').animate({scrollTop: 0}, 1500, 'easeInOutExpo');
-        return false;
-    });
-
-    
-})(jQuery);
-
+    };
+    window.addEventListener('scroll', toggleBackToTop, { passive: true });
+    toggleBackToTop();
+    if (backToTop) {
+        backToTop.addEventListener('click', function (e) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+})();
